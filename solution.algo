@@ -1,0 +1,98 @@
+ALGORITHM Sum_Distinct_Elements
+VAR
+  set1 : ARRAY[1..4] OF INTEGER := [3, 1, 7, 9]
+  set2 : ARRAY[1..5] OF INTEGER := [2, 4, 1, 9, 3]
+  sum : INTEGER
+  i, j : INTEGER
+  found : BOOLEAN
+BEGIN
+  sum := 0
+
+  // Check elements from set1
+  FOR i FROM 1 TO 4 DO
+    found := FALSE
+    FOR j FROM 1 TO 5 DO
+      IF (set1[i] = set2[j]) THEN
+        found := TRUE
+      END_IF
+    END_FOR
+    IF (found = FALSE) THEN
+      sum := sum + set1[i]
+    END_IF
+  END_FOR
+
+  // Check elements from set2
+  FOR i FROM 1 TO 5 DO
+    found := FALSE
+    FOR j FROM 1 TO 4 DO
+      IF (set2[i] = set1[j]) THEN
+        found := TRUE
+      END_IF
+    END_FOR
+    IF (found = FALSE) THEN
+      sum := sum + set2[i]
+    END_IF
+  END_FOR
+
+  DISPLAY "The sum of distinct elements is: ", sum
+
+END
+
+
+
+
+// PROBLEM 2: Dot Product and Orthogonality Check
+
+ALGORITHM Dot_Product_And_Orthogonality
+VAR
+  // Procedure to calculate dot product
+  PROCEDURE dot_product(v1 : ARRAY OF INTEGER, v2 : ARRAY OF INTEGER, n : INTEGER) : INTEGER
+  VAR
+    ps := 0
+    i : INTEGER
+  BEGIN
+    ps := 0
+    FOR i FROM 1 TO n DO
+      ps := ps + (v1[i] * v2[i])
+    END_FOR
+    RETURN ps
+  END
+
+  // Main variables
+  n : INTEGER // size of the vectors
+  i,j : INTEGER
+  v1, v2 : ARRAY[1..10] OF INTEGER // assuming max size of vectors is 10
+  result : INTEGER
+  orthogonalCount : INTEGER
+
+BEGIN
+  orthogonalCount := 0
+
+  DISPLAY "Enter the size of the vectors: "
+  READ n
+
+  // Read n pairs of vectors and check if they are orthogonal
+  FOR i FROM 1 TO n DO
+    DISPLAY "Enter vector 1 (", n, " elements): "
+    FOR j FROM 1 TO n DO
+      READ v1[j]
+    END_FOR
+
+    DISPLAY "Enter vector 2 (", n, " elements): "
+    FOR j FROM 1 TO n DO
+      READ v2[j]
+    END_FOR
+
+    result := dot_product(v1, v2, n)
+
+    IF (result = 0) THEN
+      DISPLAY "Vectors are orthogonal."
+      orthogonalCount := orthogonalCount + 1
+    ELSE
+      DISPLAY "Vectors are not orthogonal."
+    END_IF
+  END_FOR
+
+  DISPLAY "Total Number of orthogonal vector pairs: ", orthogonalCount
+
+END
